@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: moorthy-portfolio-api
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: CONTACT_RECEIVER_EMAIL
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
