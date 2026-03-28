@@ -39,3 +39,13 @@ app.include_router(contact_router, prefix="/api")
 @app.get("/")
 def root():
     return {"status": "ok", "message": "Moorthy Portfolio API is running"}
+
+
+@app.get("/health")
+def health_check():
+    try:
+        conn = get_connection()
+        conn.close()
+        return {"status": "ok", "database": "connected"}
+    except Exception as e:
+        return {"status": "error", "database": str(e)}
